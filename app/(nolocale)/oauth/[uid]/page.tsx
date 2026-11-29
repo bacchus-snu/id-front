@@ -47,10 +47,17 @@ export default async function OAuthPage(props: Props) {
   if (interactionDetails.prompt.name === 'consent') {
     const details = interactionDetails.prompt.details;
     const client = interactionDetails.client;
-    let grantedScope = interactionDetails.params.scope;
-    if (typeof grantedScope === 'string') {
-      grantedScope = grantedScope.split(' ').filter(x => Boolean(x));
+    let requestedScope = interactionDetails.params.scope ?? [];
+    if (typeof requestedScope === 'string') {
+      requestedScope = requestedScope.split(' ').filter(x => Boolean(x));
     }
+    // The provider drops from the request the scopes it cannot grant and asks consent for those the
+    // client's grant lacks, so the other requested scopes were granted before.
+    const missingScope = new Set([
+      ...details.missingOIDCScope ?? [],
+      ...Object.values(details.missingResourceScopes ?? {}).flat(),
+    ]);
+    const grantedScope = requestedScope.filter(scope => !missingScope.has(scope));
     return <OAuthConsent details={details} client={client} grantedScope={grantedScope} />;
   }
 
