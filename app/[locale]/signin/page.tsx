@@ -25,6 +25,7 @@ export async function generateMetadata(
 export default async function Login(
   props: {
     params: Promise<{ locale: Locale }>;
+    searchParams: Promise<{ uid?: string | string[] }>;
   },
 ) {
   const params = await props.params;
@@ -33,9 +34,17 @@ export default async function Login(
     locale,
   } = params;
 
-  const sessionInfo = await checkSession();
-  if (sessionInfo.signedIn) {
-    return <ClientRedirect to={`/${locale}/`} />;
+  const { uid } = await props.searchParams;
+
+  // The provider sends a browser here for an interaction exactly when it cannot use the browser's
+  // session or wants a fresh login, so the form answers it whatever session exists. `uid` is read
+  // as SignInForm reads it: the first value, an empty one counting as absent.
+  const forInteraction = Boolean(Array.isArray(uid) ? uid[0] : uid);
+  if (!forInteraction) {
+    const sessionInfo = await checkSession();
+    if (sessionInfo.signedIn) {
+      return <ClientRedirect to={`/${locale}/`} />;
+    }
   }
 
   return <SignIn locale={locale} />;

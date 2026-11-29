@@ -35,19 +35,24 @@ const interactionDetailsSchema = z.object({
 });
 export type InteractionDetails = z.infer<typeof interactionDetailsSchema>;
 
+export class InteractionGoneError extends Error {}
+
 export async function getInteractionDetails(uid: string): Promise<InteractionDetails> {
   const cookie = (await headers()).get('cookie') || '';
   const resp = await fetch(apiUrl(`/oauth/${uid}/details`), {
     method: 'get',
     headers: { cookie },
   });
+  // The provider answers 400 (invalid_request) for an interaction that is unknown, ended or expired.
+  if (resp.status === 400) {
+    throw new InteractionGoneError('interaction ended or expired');
+  }
   if (!resp.ok) {
     console.error(await resp.text());
     throw new ForbiddenError('토큰 확인에 실패했습니다.');
   }
 
   const rawBody = await resp.json();
-  console.debug(JSON.stringify(rawBody, null, 2));
   const body = interactionDetailsSchema.parse(rawBody);
   return body;
 }

@@ -123,7 +123,9 @@ export default function EmailAttachForm({ attachToken, uid, onDone, onCancel }: 
     try {
       setPending(true);
       setStatus(null);
-      const path = uid ? `/oauth/${uid}/action/email-confirm` : '/session/email-attach/confirm';
+      const path = uid
+        ? `/oauth/${encodeURIComponent(uid)}/action/email-confirm`
+        : '/session/email-attach/confirm';
       const resp = await fetch(path, {
         method: 'post',
         body: JSON.stringify({ attachToken, code }),

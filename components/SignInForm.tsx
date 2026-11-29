@@ -20,6 +20,7 @@ export default function SignInForm() {
   const [password, setPassword] = useState('');
   const [pendingSignIn, setPendingSignIn] = useState(false);
   const [deactivated, setDeactivated] = useState(false);
+  const [interactionGone, setInteractionGone] = useState(false);
   const [attachToken, setAttachToken] = useState<string | null>(null);
   const showToast = useToast();
 
@@ -35,7 +36,10 @@ export default function SignInForm() {
     try {
       setPendingSignIn(true);
       setDeactivated(false);
-      const path = oauthUid ? `/oauth/${oauthUid}/action/login` : '/session/signin';
+      setInteractionGone(false);
+      const path = oauthUid
+        ? `/oauth/${encodeURIComponent(oauthUid)}/action/login`
+        : '/session/signin';
       const resp = await fetch(path, {
         method: 'post',
         body: JSON.stringify({
@@ -56,6 +60,8 @@ export default function SignInForm() {
           setDeactivated(true);
         } else if (body?.error === 'email_required' && typeof body.attachToken === 'string') {
           setAttachToken(body.attachToken);
+        } else if (oauthUid && resp.status === 400) {
+          setInteractionGone(true);
         } else {
           showToast({
             type: 'error',
@@ -125,6 +131,9 @@ export default function SignInForm() {
         {dict.signIn.signInButton}
       </Button>
       {deactivated && <p className="text-important" role="alert">{dict.signIn.deactivated}</p>}
+      {interactionGone && (
+        <p className="text-important" role="alert">{dict.emailAttach.errors.interactionGone}</p>
+      )}
     </form>
   );
 }
