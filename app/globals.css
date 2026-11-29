@@ -11,6 +11,14 @@ html[lang=ko] {
     @apply border-black/90 dark:border-white/90;
   }
 
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+
   .text-dimmed {
     @apply text-black/50 dark:text-white/75;
   }

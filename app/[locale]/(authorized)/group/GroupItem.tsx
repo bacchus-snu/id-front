@@ -117,21 +117,22 @@ export default function GroupItem(props: Props) {
   switch (membershipState) {
     case MembershipState.None:
       joinButton = (
-        <Button className="flex-0 w-24" disabled={modifyInProgress} onClick={handleClickApply}>
+        <Button className="flex-none w-24" disabled={modifyInProgress} onClick={handleClickApply}>
           {groupsDict.buttonApply}
         </Button>
       );
       break;
     case MembershipState.Pending:
       joinState = <div className="text-dimmed">{groupsDict.statePending}</div>;
-      joinButton = <Button className="flex-0 w-24" disabled>{groupsDict.buttonApplyPending}
-      </Button>;
+      joinButton = (
+        <Button className="flex-none w-24" disabled>{groupsDict.buttonApplyPending}</Button>
+      );
       break;
     case MembershipState.Joined:
       joinState = <div className="text-dimmed">{groupsDict.stateJoined}</div>;
       joinButton = (
         <Button
-          className="flex-0 w-24"
+          className="flex-none w-24"
           color="accent"
           disabled={modifyInProgress}
           onClick={handleClickLeave}
@@ -171,7 +172,7 @@ export default function GroupItem(props: Props) {
       <div className="flex flex-row-reverse gap-2 mt-2">
         {joinButton}
         {group.owner && (
-          <Link className="flex-0 w-24" href={`/group/${group.idx}/members`}>
+          <Link className="flex-none w-24" href={`/group/${group.idx}/members`}>
             <Button className="w-full">{groupsDict.buttonManage}</Button>
           </Link>
         )}
