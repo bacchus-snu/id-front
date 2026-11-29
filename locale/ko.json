@@ -7,6 +7,7 @@
     "changePassword": "비밀번호 변경",
     "groups": "그룹 관리",
     "consent": "권한 요청",
+    "signOut": "로그아웃",
     "studentId": "학번 관리",
     "privacyPolicy": "개인정보처리방침"
   },
@@ -44,7 +45,15 @@
     }
   },
   "signOut": {
-    "message": "로그아웃 중..."
+    "message": "로그아웃 중...",
+    "request": "{} 앱이 SNUCSE ID 로그아웃을 요청했습니다.",
+    "question": "SNUCSE ID에서 로그아웃하시겠습니까?",
+    "confirmButton": "로그아웃",
+    "stayButton": "로그인 유지",
+    "none": "진행 중인 로그아웃 요청이 없습니다.",
+    "done": "SNUCSE ID에서 로그아웃했습니다.",
+    "clientDone": "{} 앱에서 로그아웃했습니다.",
+    "stillSignedIn": "SNUCSE ID에 계속 로그인되어 있습니다."
   },
   "signUp": {
     "email": {

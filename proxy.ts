@@ -5,7 +5,7 @@ import { getSupportedLocales } from './locale';
 
 const locales = getSupportedLocales();
 
-function createContentSecurityPolicy(nonce: string) {
+function createContentSecurityPolicy(nonce: string, pathname: string) {
   const isDevelopment = process.env.NODE_ENV === 'development';
   const developmentScriptSource = isDevelopment ? " 'unsafe-eval'" : '';
 
@@ -18,7 +18,9 @@ function createContentSecurityPolicy(nonce: string) {
     "connect-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
-    "form-action 'self'",
+    // The sign-out form is answered with a redirect to the client's post-logout redirect URI, of
+    // any origin or scheme, and form-action also restricts the redirects of a submission.
+    ...(pathname === '/oauth/signout' ? [] : ["form-action 'self'"]),
     "frame-ancestors 'none'",
     ...(isDevelopment ? [] : ['upgrade-insecure-requests']),
   ].join('; ');
@@ -41,7 +43,7 @@ export function proxy(request: NextRequest) {
   }
 
   const nonce = btoa(crypto.randomUUID());
-  const contentSecurityPolicy = createContentSecurityPolicy(nonce);
+  const contentSecurityPolicy = createContentSecurityPolicy(nonce, pathname);
   let cookieLocale = request.cookies.get('locale')?.value;
   if (!locales.includes(cookieLocale ?? '')) {
     cookieLocale = undefined;
@@ -54,7 +56,8 @@ export function proxy(request: NextRequest) {
     /^\/group\/[^/]+\/membership$/.test(pathname) ||
     /^\/session\/[^/]+$/.test(pathname) ||
     /^\/session\/email-attach\/[^/]+$/.test(pathname) ||
-    /^\/oauth\/[^/]+$/.test(pathname)
+    /^\/oauth\/[^/]+$/.test(pathname) ||
+    pathname === '/oauth/signout/success'
   ) {
     matchingLocale = cookieLocale ?? getLocale(request);
 

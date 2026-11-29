@@ -7,6 +7,7 @@
     "changePassword": "Change password",
     "groups": "Manage groups",
     "consent": "Authorization Request",
+    "signOut": "Sign out",
     "studentId": "Student IDs",
     "privacyPolicy": "Privacy Policy"
   },
@@ -44,7 +45,15 @@
     }
   },
   "signOut": {
-    "message": "Signing out..."
+    "message": "Signing out...",
+    "request": "{} has asked to sign you out of SNUCSE ID.",
+    "question": "Do you want to sign out of SNUCSE ID?",
+    "confirmButton": "Sign out",
+    "stayButton": "Stay signed in",
+    "none": "There is no sign-out request in progress.",
+    "done": "You have signed out of SNUCSE ID.",
+    "clientDone": "You have signed out of {}.",
+    "stillSignedIn": "You are still signed in to SNUCSE ID."
   },
   "signUp": {
     "email": {
