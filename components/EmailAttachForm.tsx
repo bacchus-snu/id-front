@@ -164,7 +164,7 @@ export default function EmailAttachForm({ attachToken, uid, onDone, onCancel }: 
     <section className="flex flex-col items-stretch space-y-2 w-full max-w-sm mx-auto">
       <h2 className="text-h2">{dict.emailAttach.title}</h2>
       <p>{dict.emailAttach.hint}</p>
-      <form className="flex flex-row flex-wrap items-baseline gap-1" onSubmit={handleSend}>
+      <form className="flex flex-row flex-wrap items-baseline gap-2" onSubmit={handleSend}>
         <div className="flex-1 min-w-48 flex flex-row items-baseline gap-1">
           <input
             ref={emailRef}
@@ -193,10 +193,10 @@ export default function EmailAttachForm({ attachToken, uid, onDone, onCancel }: 
       </form>
       {sent && (
         <div className="flex flex-col items-stretch space-y-2">
-          <div className="flex flex-row flex-wrap items-baseline justify-between gap-1">
+          <div className="flex flex-row flex-wrap items-baseline justify-between gap-2">
             <span>{dict.emailAttach.sentTo.replace('{}', `${emailLocal}@snu.ac.kr`)}</span>
             <Button
-              className="flex-none px-2"
+              className="flex-none ml-auto px-2"
               type="button"
               disabled={pending}
               onClick={handleEditAddress}
@@ -204,7 +204,7 @@ export default function EmailAttachForm({ attachToken, uid, onDone, onCancel }: 
               {dict.emailAttach.editAddressButton}
             </Button>
           </div>
-          <form className="flex flex-row flex-wrap items-baseline gap-1" onSubmit={handleConfirm}>
+          <form className="flex flex-row flex-wrap items-baseline gap-2" onSubmit={handleConfirm}>
             <label className="flex-1 min-w-48 flex flex-row items-baseline gap-2">
               <span className="flex-none">{dict.emailAttach.codeLabel}</span>
               <input

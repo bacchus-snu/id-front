@@ -160,7 +160,7 @@ export default function StudentIdForm({ studentNumbers }: { studentNumbers: stri
         className="flex flex-row flex-wrap justify-end items-end gap-2 mt-4"
         onSubmit={handleAdd}
       >
-        <div className="w-full flex-none md:flex-1">
+        <div className="w-full min-w-0 flex-none md:flex-1">
           <InputField
             label={d.add}
             labelClassName=""
@@ -172,7 +172,7 @@ export default function StudentIdForm({ studentNumbers }: { studentNumbers: stri
             onChange={e => setStudentNumber(e.target.value)}
           />
         </div>
-        <div className="w-full flex-none md:flex-1">
+        <div className="w-full min-w-0 flex-none md:flex-1">
           <InputField
             label={d.studentNumberConfirm}
             labelClassName=""

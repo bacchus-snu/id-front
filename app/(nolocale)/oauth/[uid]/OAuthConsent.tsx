@@ -140,7 +140,7 @@ export default function OAuthConsent({ details, client, grantedScope }: Props) {
           </ul>
         </>
       )}
-      <div className="flex flex-row-reverse gap-2">
+      <div className="flex flex-row-reverse gap-2 mt-2">
         <Button
           className="flex-none w-24 font-bold"
           color="primary"
