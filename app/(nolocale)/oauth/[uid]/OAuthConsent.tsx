@@ -134,7 +134,7 @@ export default function OAuthConsent({ details, client, grantedScope }: Props) {
           <ul>
             {grantedScope.map(v => (
               <li key={v}>
-                {(dict.oidc.claims as Record<string, string>)[v] ?? v}
+                {(dict.oidc.scopes as Record<string, string>)[v] ?? v}
               </li>
             ))}
           </ul>
