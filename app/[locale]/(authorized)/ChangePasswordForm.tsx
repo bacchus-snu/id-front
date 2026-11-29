@@ -111,7 +111,7 @@ export default function ChangePasswordForm(props: Props) {
           {emailOptions}
         </select>
         <Button
-          className="flex-0 w-32 font-bold"
+          className="flex-none w-32 font-bold"
           color="primary"
           type="submit"
           disabled={emails == null || requestState !== RequestState.Idle}

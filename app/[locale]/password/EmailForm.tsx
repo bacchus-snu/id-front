@@ -91,7 +91,7 @@ export default function EmailForm() {
           onChange={handleChangeEmail}
         />
         <Button
-          className="flex-0 w-32 font-bold"
+          className="flex-none w-32 font-bold"
           color="primary"
           type="submit"
           disabled={!valid || requestState !== RequestState.Idle}

@@ -131,7 +131,7 @@ export default function MemberList(props: Props) {
   if (kind === 'members') {
     controlButtons = (
       <Button
-        className="flex-0 w-32"
+        className="flex-initial w-32"
         color="accent"
         type="button"
         disabled={selectedCount <= 0 || removeInProgress}
@@ -144,7 +144,7 @@ export default function MemberList(props: Props) {
     controlButtons = (
       <>
         <Button
-          className="flex-0 w-24"
+          className="flex-initial w-24"
           type="button"
           disabled={selectedCount <= 0 || removeInProgress}
           onClick={() => handleMembership('remove')}
@@ -152,7 +152,7 @@ export default function MemberList(props: Props) {
           거절
         </Button>
         <Button
-          className="flex-0 w-24"
+          className="flex-initial w-24"
           color="primary"
           type="button"
           disabled={selectedCount <= 0 || removeInProgress}

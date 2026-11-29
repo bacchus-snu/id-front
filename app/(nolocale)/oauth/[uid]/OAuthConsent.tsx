@@ -142,7 +142,7 @@ export default function OAuthConsent({ details, client, grantedScope }: Props) {
       )}
       <div className="flex flex-row-reverse gap-2">
         <Button
-          className="flex-0 w-24 font-bold"
+          className="flex-none w-24 font-bold"
           color="primary"
           disabled={requestPending}
           onClick={handleClickConfirm}
@@ -150,7 +150,7 @@ export default function OAuthConsent({ details, client, grantedScope }: Props) {
           {dict.oidc.buttonConfirm}
         </Button>
         <Button
-          className="flex-0 w-24 font-bold"
+          className="flex-none w-24 font-bold"
           color="accent"
           disabled={requestPending}
           onClick={handleClickAbort}
