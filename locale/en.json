@@ -17,7 +17,31 @@
     "signInButton": "Sign in",
     "signUpLabel": "Don't have an account? {}",
     "findUsernameLabel": "Forgot your username? {}",
-    "changePasswordLabel": "Forgot your password? {}"
+    "changePasswordLabel": "Forgot your password? {}",
+    "deactivated": "This account is deactivated. To use it again, contact contact@bacchus.snucse.org."
+  },
+  "emailAttach": {
+    "title": "Email registration is required",
+    "hint": "Your SNUCSE ID has no email, so the sign-in cannot be completed. Please register an snu.ac.kr email address.",
+    "emailLabel": "Email",
+    "sendButton": "Send verification code",
+    "resendButton": "Resend code",
+    "editAddressButton": "Change address",
+    "sentTo": "Code sent to: {}",
+    "sent": "The verification code has been sent. Please check your inbox. The code is valid for 10 minutes.",
+    "codeLabel": "Code",
+    "confirmButton": "Confirm",
+    "cancelButton": "Sign in again from the start",
+    "errors": {
+      "invalid": "This is not a valid email address. If the problem persists, contact contact@bacchus.snucse.org.",
+      "interactionGone": "The sign-in request has ended or expired. Please start the sign-in again from the application you came from. If the problem persists, contact contact@bacchus.snucse.org.",
+      "expired": "The sign-in request has expired. Please sign in again from the start. If the problem persists, contact contact@bacchus.snucse.org.",
+      "inUse": "This email address is already registered to another account. If it is yours and you cannot register it, contact contact@bacchus.snucse.org.",
+      "limit": "The limit on verification codes has been reached. Try again later or contact contact@bacchus.snucse.org.",
+      "mailFailed": "The mail could not be sent. Please try again later. If the problem persists, contact contact@bacchus.snucse.org.",
+      "code": "The verification code is wrong or has expired. Please check the code again. If it keeps failing, sign in again from the start or contact contact@bacchus.snucse.org.",
+      "unknown": "An unknown error occurred. If the problem persists, contact contact@bacchus.snucse.org."
+    }
   },
   "signOut": {
     "message": "Signing out..."

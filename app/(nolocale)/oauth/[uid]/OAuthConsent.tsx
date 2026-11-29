@@ -5,6 +5,7 @@ import { useState } from 'react';
 
 import { ConsentDetails, OAuthClient } from '@/api/oauth';
 import Button from '@/components/Button';
+import { followRedirect } from '@/components/followRedirect';
 import useLocaleDict from '@/components/LocaleDict';
 import { useToast } from '@/components/NotificationContext';
 
@@ -41,13 +42,7 @@ export default function OAuthConsent({ details, client, grantedScope }: Props) {
         return;
       }
 
-      const redirectTo: string = (await resp.json()).redirectTo;
-      const redirectUrl = new URL(redirectTo, window.location.href);
-      if (redirectUrl.host === window.location.host && redirectUrl.pathname.startsWith('/oauth/')) {
-        router.replace(redirectUrl.href);
-      } else {
-        window.location.href = redirectUrl.href;
-      }
+      followRedirect(router, (await resp.json()).redirectTo);
     } catch (e) {
       console.error(e);
       showToast({
@@ -75,13 +70,7 @@ export default function OAuthConsent({ details, client, grantedScope }: Props) {
         return;
       }
 
-      const redirectTo: string = (await resp.json()).redirectTo;
-      const redirectUrl = new URL(redirectTo, window.location.href);
-      if (redirectUrl.host === window.location.host && redirectUrl.pathname.startsWith('/oauth/')) {
-        router.replace(redirectUrl.href);
-      } else {
-        window.location.href = redirectUrl.href;
-      }
+      followRedirect(router, (await resp.json()).redirectTo);
     } catch (e) {
       console.error(e);
       showToast({

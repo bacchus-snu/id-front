@@ -25,7 +25,7 @@ export default async function SignIn({ locale }: Props) {
   changePasswordNodes.splice(
     1,
     0,
-    <Link className="text-link" href="/password">{dict.links.changePassword}</Link>,
+    <Link key="link" className="text-link" href="/password">{dict.links.changePassword}</Link>,
   );
 
   return (

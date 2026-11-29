@@ -5,6 +5,8 @@ import { useState } from 'react';
 
 import { revalidateSession } from '@/api/session';
 import Button from '@/components/Button';
+import EmailAttachForm from '@/components/EmailAttachForm';
+import { followRedirect } from '@/components/followRedirect';
 import useLocaleDict from '@/components/LocaleDict';
 import { useToast } from '@/components/NotificationContext';
 
@@ -17,6 +19,8 @@ export default function SignInForm() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [pendingSignIn, setPendingSignIn] = useState(false);
+  const [deactivated, setDeactivated] = useState(false);
+  const [attachToken, setAttachToken] = useState<string | null>(null);
   const showToast = useToast();
 
   async function handleSubmit(e: React.FormEvent) {
@@ -30,6 +34,7 @@ export default function SignInForm() {
 
     try {
       setPendingSignIn(true);
+      setDeactivated(false);
       const path = oauthUid ? `/oauth/${oauthUid}/action/login` : '/session/signin';
       const resp = await fetch(path, {
         method: 'post',
@@ -44,24 +49,25 @@ export default function SignInForm() {
       });
 
       if (!resp.ok) {
-        showToast({
-          type: 'error',
-          message: dict.error.signIn,
-        });
+        const body: { error?: unknown; attachToken?: unknown } | null = resp.status === 403
+          ? await resp.json().catch(() => null)
+          : null;
+        if (body?.error === 'account_deactivated') {
+          setDeactivated(true);
+        } else if (body?.error === 'email_required' && typeof body.attachToken === 'string') {
+          setAttachToken(body.attachToken);
+        } else {
+          showToast({
+            type: 'error',
+            message: dict.error.signIn,
+          });
+        }
         setPendingSignIn(false);
         return;
       }
 
       if (oauthUid) {
-        const redirectTo: string = (await resp.json()).redirectTo;
-        const redirectUrl = new URL(redirectTo, window.location.href);
-        if (
-          redirectUrl.host === window.location.host && redirectUrl.pathname.startsWith('/oauth/')
-        ) {
-          router.replace(redirectUrl.href);
-        } else {
-          window.location.href = redirectUrl.href;
-        }
+        followRedirect(router, (await resp.json()).redirectTo);
       } else {
         revalidateSession();
       }
@@ -74,6 +80,17 @@ export default function SignInForm() {
       setPendingSignIn(false);
       return;
     }
+  }
+
+  if (attachToken !== null) {
+    return (
+      <EmailAttachForm
+        attachToken={attachToken}
+        uid={oauthUid ?? undefined}
+        onDone={revalidateSession}
+        onCancel={() => setAttachToken(null)}
+      />
+    );
   }
 
   return (
@@ -107,6 +124,7 @@ export default function SignInForm() {
       <Button className="font-bold" type="submit" disabled={pendingSignIn}>
         {dict.signIn.signInButton}
       </Button>
+      {deactivated && <p className="text-important" role="alert">{dict.signIn.deactivated}</p>}
     </form>
   );
 }

@@ -9,7 +9,7 @@
     "lint": "oxlint",
     "fmt": "dprint fmt",
     "fmt:check": "dprint check",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "negotiator": "^1.1.0",

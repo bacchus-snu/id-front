@@ -53,6 +53,7 @@ export function proxy(request: NextRequest) {
     ['/signup/email', '/signup/create', '/password/email', '/password/change', '/user/student-numbers', '/user/email', '/username/email'].includes(pathname) ||
     /^\/group\/[^/]+\/membership$/.test(pathname) ||
     /^\/session\/[^/]+$/.test(pathname) ||
+    /^\/session\/email-attach\/[^/]+$/.test(pathname) ||
     /^\/oauth\/[^/]+$/.test(pathname)
   ) {
     matchingLocale = cookieLocale ?? getLocale(request);
