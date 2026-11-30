@@ -246,6 +246,7 @@
   },
   "enrollmentCertificate": {
     "description": "국문 또는 영문 재학증명서 PDF를 올리면 서울대 원본확인 서비스로 확인한 뒤 각 컴퓨터공학부 전공의 과정(학사·대학원)과 구분(주전공·복수전공·부전공)에 맞는 그룹에 가입합니다. 발급일로부터 30일이 지난 증명서는 사용할 수 없습니다.",
+    "fileRetention": "업로드한 PDF는 전공 인증에만 사용하며 별도로 저장하지 않습니다.",
     "fileLabel": "재학증명서 PDF",
     "buttonUpload": "인증",
     "uploading": "확인 중",

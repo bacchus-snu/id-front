@@ -246,6 +246,7 @@
   },
   "enrollmentCertificate": {
     "description": "Upload a Korean or English enrollment certificate PDF. The SNU verification service confirms the certificate, and each CSE major is assigned to a group by level (undergraduate or graduate) and type (primary major, double major or minor). Certificates issued more than 30 days ago are rejected.",
+    "fileRetention": "Your uploaded PDF is used only for major verification and is not retained.",
     "fileLabel": "Enrollment certificate PDF",
     "buttonUpload": "Verify",
     "uploading": "Verifying",
