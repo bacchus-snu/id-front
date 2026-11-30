@@ -9,7 +9,8 @@
     "consent": "권한 요청",
     "signOut": "로그아웃",
     "studentId": "학번 관리",
-    "privacyPolicy": "개인정보처리방침"
+    "privacyPolicy": "개인정보처리방침",
+    "enrollmentCertificate": "전공 인증 (재학증명서)"
   },
   "welcome": "{}님, 환영합니다.",
   "signIn": {
@@ -229,20 +230,7 @@
     "errorMismatch": "두 학번이 일치하지 않습니다.",
     "errorInvalidFormat": "잘못된 학번 형식입니다."
   },
-  "google": {
-    "title": "전공 인증",
-    "description": "SNU Google Workspace 계정(snu.ac.kr)으로 로그인하면 Google 프로필의 학과 정보를 확인하여 주전공 그룹에 자동 가입합니다. 컴퓨터공학부만 자동 인증 대상이며, 협동과정 등 기타 소속은 그룹 가입 신청 후 행정실에 승인을 요청해 주세요.",
-    "verifyButton": "Google로 인증",
-    "successMessage": "전공 인증이 완료되었습니다. 전공 그룹에 가입되었습니다.",
-    "errorEmailNotSnu": "snu.ac.kr 이메일로 로그인해야 합니다.",
-    "errorEmailMismatch": "Google 계정의 이메일이 현재 계정과 일치하지 않습니다.",
-    "errorDepartmentNotFound": "Google 프로필에서 학과 정보를 확인할 수 없습니다. 이름이 '이름 / 신분 / 학과' 형식이 아닐 수 있습니다.",
-    "errorDepartmentMismatch": "컴퓨터공학부 소속이 아닙니다. 협동과정 등 기타 소속은 그룹 가입 신청 후 행정실에 승인을 요청해 주세요.",
-    "errorAlreadyMember": "이미 전공 그룹에 가입되어 있습니다.",
-    "errorNotLoggedIn": "로그인이 필요합니다. 다시 로그인한 후 시도해 주세요.",
-    "errorUnknown": "Google 인증 중 오류가 발생했습니다."
-  },
-  "error": {
+ "error": {
     "signIn": "로그인에 실패했습니다.",
     "emailSnuOnly": "스누메일만 사용 가능합니다.",
     "emailNotAvailable": "사용할 수 없는 이메일입니다.",
@@ -255,5 +243,36 @@
     "consentConfirmFailed": "승인에 실패했습니다.",
     "consentAbortFailed": "처리에 실패했습니다.",
     "unknown": "알 수 없는 오류가 발생했습니다."
+  },
+  "enrollmentCertificate": {
+    "description": "국문 또는 영문 재학증명서 PDF를 올리면 서울대 원본확인 서비스로 확인한 뒤 각 컴퓨터공학부 전공의 과정(학사·대학원)과 구분(주전공·복수전공·부전공)에 맞는 그룹에 가입합니다. 발급일로부터 30일이 지난 증명서는 사용할 수 없습니다.",
+    "fileRetention": "업로드한 PDF는 전공 인증에만 사용하며 별도로 저장하지 않습니다.",
+    "fileLabel": "재학증명서 PDF",
+    "buttonUpload": "인증",
+    "uploading": "확인 중",
+    "errorNoFile": "재학증명서 PDF를 선택해 주세요.",
+    "successMessage": "전공 그룹에 가입되었습니다: {}",
+    "alreadyMessage": "이미 가입된 그룹입니다: {}",
+    "errorPdfUnreadable": "PDF를 읽을 수 없습니다. 재학증명서 PDF인지 확인해 주세요.",
+    "errorIssueNumberNotFound": "증명서에서 원본대조번호를 찾지 못했습니다. 원본확인 번호가 표시된 재학증명서를 올려 주세요.",
+    "errorNotFound": "원본확인 서비스에서 발급 기록을 찾지 못했습니다.",
+    "errorExpired": "발급일이 오래된 증명서입니다. 최근에 발급받은 재학증명서를 올려 주세요.",
+    "errorUpstream": "서울대 원본확인 서비스에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+    "errorStudentNumberMismatch": "증명서의 학번이 계정에 등록된 학번과 다릅니다. 학번을 먼저 등록해 주세요.",
+    "errorNameMismatch": "증명서의 이름이 계정 이름과 다릅니다.",
+    "errorNoCseMajor": "증명서에 컴퓨터공학부 주전공·복수전공·부전공이 없습니다.",
+    "errorTooLarge": "PDF 파일이 너무 큽니다. 5MB 이하 파일을 올려 주세요.",
+    "errorNotLoggedIn": "로그인이 필요합니다. 다시 로그인한 후 시도해 주세요.",
+    "errorUnknown": "재학증명서 확인 중 오류가 발생했습니다.",
+    "errorUnsupportedProgram": "이 전공의 과정을 학사 또는 대학원으로 구분할 수 없습니다.",
+    "errorContact": "인증에 도움이 필요하면 {}로 문의해 주세요.",
+    "groupLabels": {
+      "undergraduate-major": "학사 주전공",
+      "undergraduate-double-major": "학사 복수전공",
+      "undergraduate-minor": "학사 부전공",
+      "graduate-major": "대학원 주전공",
+      "graduate-double-major": "대학원 복수전공",
+      "graduate-minor": "대학원 부전공"
+    }
   }
 }
