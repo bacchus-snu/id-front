@@ -9,7 +9,8 @@
     "consent": "Authorization Request",
     "signOut": "Sign out",
     "studentId": "Student IDs",
-    "privacyPolicy": "Privacy Policy"
+    "privacyPolicy": "Privacy Policy",
+    "enrollmentCertificate": "Major Verification (Certificate)"
   },
   "welcome": "Welcome, {}.",
   "signIn": {
@@ -229,20 +230,7 @@
     "errorMismatch": "Student IDs do not match.",
     "errorInvalidFormat": "Invalid student ID format."
   },
-  "google": {
-    "title": "Major Verification",
-    "description": "Sign in with your SNU Google Workspace account (snu.ac.kr) to verify your department from Google profile and auto-join the major group. Only CSE is eligible for auto-verification. For interdisciplinary programs, please apply to join the group and request approval from the department office.",
-    "verifyButton": "Verify",
-    "successMessage": "Major verification complete. You have been added to the major group.",
-    "errorEmailNotSnu": "Please sign in with an snu.ac.kr email.",
-    "errorEmailMismatch": "Google account email does not match your current account.",
-    "errorDepartmentNotFound": "Could not determine your department from Google profile. Your name may not be in the 'Name / Status / Department' format.",
-    "errorDepartmentMismatch": "You are not a CSE member. For interdisciplinary programs, please apply to join the group and request approval from the department office.",
-    "errorAlreadyMember": "You are already a member of the major group.",
-    "errorNotLoggedIn": "Please sign in first and try again.",
-    "errorUnknown": "An error occurred during Google verification."
-  },
-  "error": {
+ "error": {
     "signIn": "Signing in failed.",
     "emailSnuOnly": "Only SNU email addresses are acceptable.",
     "emailNotAvailable": "This email address is not available.",
@@ -255,5 +243,35 @@
     "consentConfirmFailed": "Failed to approve authorization.",
     "consentAbortFailed": "Failed to process request.",
     "unknown": "Unknown error occured."
+  },
+  "enrollmentCertificate": {
+    "description": "Upload a Korean or English enrollment certificate PDF. The SNU verification service confirms the certificate, and each CSE major is assigned to a group by level (undergraduate or graduate) and type (primary major, double major or minor). Certificates issued more than 30 days ago are rejected.",
+    "fileLabel": "Enrollment certificate PDF",
+    "buttonUpload": "Verify",
+    "uploading": "Verifying",
+    "errorNoFile": "Select an enrollment certificate PDF.",
+    "successMessage": "You have been added to the group: {}",
+    "alreadyMessage": "You are already a member of the group: {}",
+    "errorPdfUnreadable": "Could not read the PDF. Make sure it is an enrollment certificate PDF.",
+    "errorIssueNumberNotFound": "Could not find the verification number on the certificate. Upload a certificate that shows it.",
+    "errorNotFound": "The verification service has no record of this document.",
+    "errorExpired": "The certificate is too old. Upload one issued recently.",
+    "errorUpstream": "Could not reach the SNU verification service. Try again later.",
+    "errorStudentNumberMismatch": "The student ID on the certificate is not registered on your account. Add it first.",
+    "errorNameMismatch": "The name on the certificate does not match your account name.",
+    "errorNoCseMajor": "The certificate has no CSE primary major, double major or minor.",
+    "errorTooLarge": "The PDF is too large. Upload a file of at most 5MB.",
+    "errorNotLoggedIn": "Please sign in and try again.",
+    "errorUnknown": "An error occurred while verifying the certificate.",
+    "errorUnsupportedProgram": "This major could not be classified as undergraduate or graduate.",
+    "errorContact": "For help with verification, please contact {}.",
+    "groupLabels": {
+      "undergraduate-major": "Undergraduate primary major",
+      "undergraduate-double-major": "Undergraduate double major",
+      "undergraduate-minor": "Undergraduate minor",
+      "graduate-major": "Graduate primary major",
+      "graduate-double-major": "Graduate double major",
+      "graduate-minor": "Graduate minor"
+    }
   }
 }
