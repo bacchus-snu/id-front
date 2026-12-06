@@ -258,6 +258,8 @@
     "errorNotFound": "원본확인 서비스에서 발급 기록을 찾지 못했습니다.",
     "errorExpired": "발급일이 오래된 증명서입니다. 최근에 발급받은 재학증명서를 올려 주세요.",
     "errorUpstream": "서울대 원본확인 서비스에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+    "errorOriginalUnavailable": "발급 기록은 확인했지만 서울대에서 증명서 원본을 내려받을 수 없습니다.",
+    "errorOriginalUnreadable": "서울대에서 받은 증명서 원본을 읽을 수 없습니다.",
     "errorStudentNumberMismatch": "증명서의 학번이 계정에 등록된 학번과 다릅니다. 학번을 먼저 등록해 주세요.",
     "errorNameMismatch": "증명서의 이름이 계정 이름과 다릅니다.",
     "errorNoCseMajor": "증명서에 컴퓨터공학부 주전공·복수전공·부전공이 없습니다.",

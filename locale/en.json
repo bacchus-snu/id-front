@@ -258,6 +258,8 @@
     "errorNotFound": "The verification service has no record of this document.",
     "errorExpired": "The certificate is too old. Upload one issued recently.",
     "errorUpstream": "Could not reach the SNU verification service. Try again later.",
+    "errorOriginalUnavailable": "The issuance record was found, but the original certificate could not be downloaded from SNU.",
+    "errorOriginalUnreadable": "Could not read the original certificate downloaded from SNU.",
     "errorStudentNumberMismatch": "The student ID on the certificate is not registered on your account. Add it first.",
     "errorNameMismatch": "The name on the certificate does not match your account name.",
     "errorNoCseMajor": "The certificate has no CSE primary major, double major or minor.",
