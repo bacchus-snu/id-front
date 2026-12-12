@@ -40,6 +40,7 @@ const listGroupsSchema = z.array(
     name: z.record(z.string(), z.string()),
     description: z.record(z.string(), z.string()),
     identifier: z.string(),
+    displayOrder: z.number().int().nullish(),
     isPending: z.boolean(),
     isMember: z.boolean(),
     isDirectMember: z.boolean(),
@@ -55,6 +56,7 @@ export type Group = {
   implied: boolean;
   owner: boolean;
   identifier: string;
+  displayOrder: number | null;
 };
 export async function listGroups(): Promise<Group[]> {
   const cookie = (await headers()).get('cookie') || '';
@@ -80,6 +82,7 @@ export async function listGroups(): Promise<Group[]> {
     implied: value.isMember,
     owner: value.isOwner,
     identifier: value.identifier,
+    displayOrder: value.displayOrder ?? null,
   }));
 }
 
