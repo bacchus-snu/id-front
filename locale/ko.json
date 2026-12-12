@@ -245,7 +245,7 @@
     "unknown": "알 수 없는 오류가 발생했습니다."
   },
   "enrollmentCertificate": {
-    "description": "국문 또는 영문 재학증명서 PDF를 올리면 서울대 원본확인 서비스로 확인한 뒤 각 컴퓨터공학부 전공의 과정(학사·대학원)과 구분(주전공·복수전공·부전공)에 맞는 그룹에 가입합니다. 발급일로부터 30일이 지난 증명서는 사용할 수 없습니다.",
+    "description": "국문 또는 영문 재학증명서 PDF로 컴퓨터공학부 전공을 인증합니다. 학부 주전공·복수전공은 학부생 그룹에, 대학원 주전공은 대학원생 그룹에 가입합니다. 기존 주전공 그룹에만 가입한 경우 다시 인증해 주세요. 발급일로부터 30일 이내에 인증할 수 있습니다.",
     "fileRetention": "업로드한 PDF는 전공 인증에만 사용하며 별도로 저장하지 않습니다.",
     "fileLabel": "재학증명서 PDF",
     "buttonUpload": "인증",
@@ -262,19 +262,15 @@
     "errorOriginalUnreadable": "서울대에서 받은 증명서 원본을 읽을 수 없습니다.",
     "errorStudentNumberMismatch": "증명서의 학번이 계정에 등록된 학번과 다릅니다. 학번을 먼저 등록해 주세요.",
     "errorNameMismatch": "증명서의 이름이 계정 이름과 다릅니다.",
-    "errorNoCseMajor": "증명서에 컴퓨터공학부 주전공·복수전공·부전공이 없습니다.",
+    "errorNoCseMajor": "증명서에 인증할 수 있는 컴퓨터공학부 전공이 없습니다.",
     "errorTooLarge": "PDF 파일이 너무 큽니다. 5MB 이하 파일을 올려 주세요.",
     "errorNotLoggedIn": "로그인이 필요합니다. 다시 로그인한 후 시도해 주세요.",
     "errorUnknown": "재학증명서 확인 중 오류가 발생했습니다.",
     "errorUnsupportedProgram": "이 전공의 과정을 학사 또는 대학원으로 구분할 수 없습니다.",
     "errorContact": "인증에 도움이 필요하면 {}로 문의해 주세요.",
     "groupLabels": {
-      "undergraduate-major": "학사 주전공",
-      "undergraduate-double-major": "학사 복수전공",
-      "undergraduate-minor": "학사 부전공",
-      "graduate-major": "대학원 주전공",
-      "graduate-double-major": "대학원 복수전공",
-      "graduate-minor": "대학원 부전공"
+      "undergraduate": "학부생",
+      "graduate": "대학원생"
     }
   }
 }

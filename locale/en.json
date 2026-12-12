@@ -245,7 +245,7 @@
     "unknown": "Unknown error occured."
   },
   "enrollmentCertificate": {
-    "description": "Upload a Korean or English enrollment certificate PDF. The SNU verification service confirms the certificate, and each CSE major is assigned to a group by level (undergraduate or graduate) and type (primary major, double major or minor). Certificates issued more than 30 days ago are rejected.",
+    "description": "Upload a Korean or English enrollment certificate PDF to verify your CSE program. Undergraduate primary and double majors join the undergraduate group, and graduate primary majors join the graduate group. Verify again if you only belonged to the former primary-major group. Use a certificate issued within the last 30 days.",
     "fileRetention": "Your uploaded PDF is used only for major verification and is not retained.",
     "fileLabel": "Enrollment certificate PDF",
     "buttonUpload": "Verify",
@@ -262,19 +262,15 @@
     "errorOriginalUnreadable": "Could not read the original certificate downloaded from SNU.",
     "errorStudentNumberMismatch": "The student ID on the certificate is not registered on your account. Add it first.",
     "errorNameMismatch": "The name on the certificate does not match your account name.",
-    "errorNoCseMajor": "The certificate has no CSE primary major, double major or minor.",
+    "errorNoCseMajor": "The certificate does not list a CSE program eligible for verification.",
     "errorTooLarge": "The PDF is too large. Upload a file of at most 5MB.",
     "errorNotLoggedIn": "Please sign in and try again.",
     "errorUnknown": "An error occurred while verifying the certificate.",
     "errorUnsupportedProgram": "This major could not be classified as undergraduate or graduate.",
     "errorContact": "For help with verification, please contact {}.",
     "groupLabels": {
-      "undergraduate-major": "Undergraduate primary major",
-      "undergraduate-double-major": "Undergraduate double major",
-      "undergraduate-minor": "Undergraduate minor",
-      "graduate-major": "Graduate primary major",
-      "graduate-double-major": "Graduate double major",
-      "graduate-minor": "Graduate minor"
+      "undergraduate": "Undergraduate students",
+      "graduate": "Graduate students"
     }
   }
 }
