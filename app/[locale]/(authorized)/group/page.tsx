@@ -37,7 +37,6 @@ export default async function Group(props: Props) {
     return <ClientRedirect to={`/${locale}/signin`} />;
   }
 
-  // groups promoted by a current announcement come first
   let promotions: Announcement[] = [];
   try {
     promotions = (await listAnnouncements()).filter(a => a.groupIdx != null);
@@ -45,9 +44,11 @@ export default async function Group(props: Props) {
     // the list is still usable without them
   }
   const promoted = new Map(promotions.map(a => [a.groupIdx, a]));
+  const unpositioned = groups.filter(group => group.displayOrder === null);
   const ordered = [
-    ...groups.filter(g => promoted.has(g.idx)),
-    ...groups.filter(g => !promoted.has(g.idx)),
+    ...groups.filter(group => group.displayOrder !== null),
+    ...unpositioned.filter(group => promoted.has(group.idx)),
+    ...unpositioned.filter(group => !promoted.has(group.idx)),
   ];
 
   const dict = await getDictionary(locale);

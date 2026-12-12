@@ -245,7 +245,7 @@
     "unknown": "Unknown error occured."
   },
   "enrollmentCertificate": {
-    "description": "Upload a Korean or English Certificate of Enrollment PDF issued through mySNU > Student Services > Certificates > Certificate Issuance > Electronic Certificate Issuance. Undergraduate primary and double majors join the undergraduate group, and graduate primary majors join the graduate group. Verify again if you only belonged to the former primary-major group. Use a certificate issued within the last 30 days.",
+    "description": "Upload a Korean or English Certificate of Enrollment PDF issued through mySNU > Student Services > Certificates > Certificate Issuance > Electronic Certificate Issuance. Undergraduate primary and double majors join the undergraduate group, and graduate primary majors join the graduate group. Use a certificate issued within the last 30 days.",
     "fileRetention": "Your uploaded PDF is used only for major verification and is not retained.",
     "fileLabel": "Enrollment certificate PDF",
     "buttonUpload": "Verify",
