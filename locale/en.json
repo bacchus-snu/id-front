@@ -245,7 +245,7 @@
     "unknown": "Unknown error occured."
   },
   "enrollmentCertificate": {
-    "description": "Upload a Korean or English enrollment certificate PDF to verify your CSE program. Undergraduate primary and double majors join the undergraduate group, and graduate primary majors join the graduate group. Verify again if you only belonged to the former primary-major group. Use a certificate issued within the last 30 days.",
+    "description": "Upload a Korean or English Certificate of Enrollment PDF issued through mySNU > Student Services > Certificates > Certificate Issuance > Electronic Certificate Issuance. Undergraduate primary and double majors join the undergraduate group, and graduate primary majors join the graduate group. Verify again if you only belonged to the former primary-major group. Use a certificate issued within the last 30 days.",
     "fileRetention": "Your uploaded PDF is used only for major verification and is not retained.",
     "fileLabel": "Enrollment certificate PDF",
     "buttonUpload": "Verify",
@@ -254,6 +254,8 @@
     "successMessage": "You have been added to the group: {}",
     "alreadyMessage": "You are already a member of the group: {}",
     "errorPdfUnreadable": "Could not read the PDF. Make sure it is an enrollment certificate PDF.",
+    "errorElectronicCertificateRequired": "Upload the original Certificate of Enrollment PDF downloaded from Electronic Certificate Issuance in mySNU.",
+    "errorNotEnrollmentCertificate": "SNU did not issue this document as a Certificate of Enrollment. Upload a Certificate of Enrollment PDF.",
     "errorIssueNumberNotFound": "Could not find the verification number on the certificate. Upload a certificate that shows it.",
     "errorNotFound": "The verification service has no record of this document.",
     "errorExpired": "The certificate is too old. Upload one issued recently.",
@@ -267,7 +269,7 @@
     "errorNotLoggedIn": "Please sign in and try again.",
     "errorUnknown": "An error occurred while verifying the certificate.",
     "errorUnsupportedProgram": "This major could not be classified as undergraduate or graduate.",
-    "errorContact": "For help with verification, please contact {}.",
+    "errorContact": "If the error persists, contact {}.",
     "groupLabels": {
       "undergraduate": "Undergraduate students",
       "graduate": "Graduate students"

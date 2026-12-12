@@ -7,6 +7,8 @@ const MAX_PDF_BYTES = 5 * 1024 * 1024;
 
 const REASON_KEYS: Record<string, keyof Dict['enrollmentCertificate']> = {
   pdf_unreadable: 'errorPdfUnreadable',
+  electronic_certificate_required: 'errorElectronicCertificateRequired',
+  not_enrollment_certificate: 'errorNotEnrollmentCertificate',
   pdf_too_large: 'errorTooLarge',
   issue_number_not_found: 'errorIssueNumberNotFound',
   not_found: 'errorNotFound',
