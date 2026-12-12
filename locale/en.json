@@ -9,7 +9,8 @@
     "consent": "Authorization Request",
     "signOut": "Sign out",
     "studentId": "Student IDs",
-    "privacyPolicy": "Privacy Policy"
+    "privacyPolicy": "Privacy Policy",
+    "enrollmentCertificate": "Major Verification (Certificate)"
   },
   "welcome": "Welcome, {}.",
   "signIn": {
@@ -229,20 +230,7 @@
     "errorMismatch": "Student IDs do not match.",
     "errorInvalidFormat": "Invalid student ID format."
   },
-  "google": {
-    "title": "Major Verification",
-    "description": "Sign in with your SNU Google Workspace account (snu.ac.kr) to verify your department from Google profile and auto-join the major group. Only CSE is eligible for auto-verification. For interdisciplinary programs, please apply to join the group and request approval from the department office.",
-    "verifyButton": "Verify",
-    "successMessage": "Major verification complete. You have been added to the major group.",
-    "errorEmailNotSnu": "Please sign in with an snu.ac.kr email.",
-    "errorEmailMismatch": "Google account email does not match your current account.",
-    "errorDepartmentNotFound": "Could not determine your department from Google profile. Your name may not be in the 'Name / Status / Department' format.",
-    "errorDepartmentMismatch": "You are not a CSE member. For interdisciplinary programs, please apply to join the group and request approval from the department office.",
-    "errorAlreadyMember": "You are already a member of the major group.",
-    "errorNotLoggedIn": "Please sign in first and try again.",
-    "errorUnknown": "An error occurred during Google verification."
-  },
-  "error": {
+ "error": {
     "signIn": "Signing in failed.",
     "emailSnuOnly": "Only SNU email addresses are acceptable.",
     "emailNotAvailable": "This email address is not available.",
@@ -255,5 +243,36 @@
     "consentConfirmFailed": "Failed to approve authorization.",
     "consentAbortFailed": "Failed to process request.",
     "unknown": "Unknown error occured."
+  },
+  "enrollmentCertificate": {
+    "description": "Upload a Korean or English Certificate of Enrollment PDF issued through mySNU > Student Services > Certificates > Certificate Issuance > Electronic Certificate Issuance. Undergraduate primary and double majors join the undergraduate group, and graduate primary majors join the graduate group. Verify again if you only belonged to the former primary-major group. Use a certificate issued within the last 30 days.",
+    "fileRetention": "Your uploaded PDF is used only for major verification and is not retained.",
+    "fileLabel": "Enrollment certificate PDF",
+    "buttonUpload": "Verify",
+    "uploading": "Verifying",
+    "errorNoFile": "Select an enrollment certificate PDF.",
+    "successMessage": "You have been added to the group: {}",
+    "alreadyMessage": "You are already a member of the group: {}",
+    "errorPdfUnreadable": "Could not read the PDF. Make sure it is an enrollment certificate PDF.",
+    "errorElectronicCertificateRequired": "Upload the original Certificate of Enrollment PDF downloaded from Electronic Certificate Issuance in mySNU.",
+    "errorNotEnrollmentCertificate": "SNU did not issue this document as a Certificate of Enrollment. Upload a Certificate of Enrollment PDF.",
+    "errorIssueNumberNotFound": "Could not find the verification number on the certificate. Upload a certificate that shows it.",
+    "errorNotFound": "The verification service has no record of this document.",
+    "errorExpired": "The certificate is too old. Upload one issued recently.",
+    "errorUpstream": "Could not reach the SNU verification service. Try again later.",
+    "errorOriginalUnavailable": "The issuance record was found, but the original certificate could not be downloaded from SNU.",
+    "errorOriginalUnreadable": "Could not read the original certificate downloaded from SNU.",
+    "errorStudentNumberMismatch": "The student ID on the certificate is not registered on your account. Add it first.",
+    "errorNameMismatch": "The name on the certificate does not match your account name.",
+    "errorNoCseMajor": "The certificate does not list a CSE program eligible for verification.",
+    "errorTooLarge": "The PDF is too large. Upload a file of at most 5MB.",
+    "errorNotLoggedIn": "Please sign in and try again.",
+    "errorUnknown": "An error occurred while verifying the certificate.",
+    "errorUnsupportedProgram": "This major could not be classified as undergraduate or graduate.",
+    "errorContact": "If the error persists, contact {}.",
+    "groupLabels": {
+      "undergraduate": "Undergraduate students",
+      "graduate": "Graduate students"
+    }
   }
 }

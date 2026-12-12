@@ -355,3 +355,53 @@ export async function listStudentNumbers(): Promise<string[]> {
   const body = userInfoSchema.parse(await resp.json());
   return body.studentNumbers;
 }
+
+export class CertificateRejectedError extends Error {
+  constructor(public readonly reason: string, public readonly status: number) {
+    super(reason);
+  }
+}
+
+const certificateMajorSchema = z.object({
+  programCode: z.string().nullable(),
+  academicLevel: z.enum(['undergraduate', 'graduate']).nullable(),
+  type: z.string().nullable(),
+  college: z.string().nullable(),
+  department: z.string().nullable(),
+  major: z.string().nullable(),
+});
+export type CertificateMajor = z.infer<typeof certificateMajorSchema>;
+
+const enrollmentCertificateSchema = z.object({
+  studentNumber: z.string(),
+  issuedDate: z.string(),
+  majors: z.array(certificateMajorSchema),
+  joinedGroups: z.array(z.string()),
+  alreadyMemberGroups: z.array(z.string()),
+});
+export type EnrollmentCertificateResult = z.infer<typeof enrollmentCertificateSchema>;
+
+export async function verifyEnrollmentCertificate(
+  pdf: ArrayBuffer,
+): Promise<EnrollmentCertificateResult> {
+  const cookie = (await headers()).get('cookie') || '';
+  const resp = await fetch(apiUrl('/api/enrollment-certificate'), {
+    method: 'POST',
+    body: pdf,
+    headers: {
+      'content-type': 'application/pdf',
+      cookie,
+    },
+  });
+  if (resp.status === 401) {
+    throw new ForbiddenError('Not authenticated');
+  }
+
+  const body = await resp.json().catch(() => ({}));
+  if (!resp.ok) {
+    const reason = typeof body.reason === 'string' ? body.reason : 'unknown';
+    throw new CertificateRejectedError(reason, resp.status);
+  }
+
+  return enrollmentCertificateSchema.parse(body);
+}
