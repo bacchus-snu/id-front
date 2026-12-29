@@ -34,6 +34,26 @@ export async function checkSession(): Promise<CheckSessionResult> {
   };
 }
 
+const groupServiceSchema = z.object({
+  identifier: z.string(),
+  name: z.record(z.string(), z.string()),
+  url: z.string().nullable(),
+  color: z.string(),
+  underMaintenance: z.boolean(),
+});
+export type GroupService = {
+  identifier: string;
+  name: string;
+  url: string | null;
+  color: string;
+  underMaintenance: boolean;
+};
+
+// rendered as href: only web links
+function webUrlOrNull(url: string | null): string | null {
+  return url != null && /^https?:\/\//i.test(url) ? url : null;
+}
+
 const listGroupsSchema = z.array(
   z.object({
     idx: z.number(),
@@ -45,6 +65,7 @@ const listGroupsSchema = z.array(
     isMember: z.boolean(),
     isDirectMember: z.boolean(),
     isOwner: z.boolean(),
+    services: z.array(groupServiceSchema).default([]),
   }),
 );
 export type Group = {
@@ -57,6 +78,7 @@ export type Group = {
   owner: boolean;
   identifier: string;
   displayOrder: number | null;
+  services: GroupService[];
 };
 export async function listGroups(): Promise<Group[]> {
   const cookie = (await headers()).get('cookie') || '';
@@ -83,6 +105,13 @@ export async function listGroups(): Promise<Group[]> {
     owner: value.isOwner,
     identifier: value.identifier,
     displayOrder: value.displayOrder ?? null,
+    services: value.services.map(service => ({
+      identifier: service.identifier,
+      name: service.name[locale] ?? '',
+      url: webUrlOrNull(service.url),
+      color: service.color,
+      underMaintenance: service.underMaintenance,
+    })),
   }));
 }
 
@@ -118,8 +147,7 @@ export async function listAnnouncements(): Promise<Announcement[]> {
     idx: value.idx,
     title: value.title[locale] ?? '',
     body: value.body[locale] ?? '',
-    // rendered as href: only web links
-    url: value.url != null && /^https?:\/\//i.test(value.url) ? value.url : null,
+    url: webUrlOrNull(value.url),
     groupIdx: value.groupIdx,
   }));
 }
@@ -200,7 +228,7 @@ export async function listGroupMembers(groupIdx: string): Promise<GroupMember[]>
     },
     headers: { cookie },
   });
-  if (resp.status === 401) {
+  if (resp.status === 401 || resp.status === 403) {
     throw new ForbiddenError('그룹 관리자가 아닙니다.');
   }
   if (!resp.ok) {
@@ -219,7 +247,7 @@ export async function listPendingGroupMembers(groupIdx: string): Promise<GroupMe
     },
     headers: { cookie },
   });
-  if (resp.status === 401) {
+  if (resp.status === 401 || resp.status === 403) {
     throw new ForbiddenError('그룹 관리자가 아닙니다.');
   }
   if (!resp.ok) {
@@ -240,7 +268,7 @@ export async function acceptPendingGroupMembers(groupIdx: string, uid: number[])
       cookie,
     },
   });
-  if (resp.status === 401) {
+  if (resp.status === 401 || resp.status === 403) {
     throw new ForbiddenError('그룹 관리자가 아닙니다.');
   }
   if (!resp.ok) {
@@ -250,7 +278,7 @@ export async function acceptPendingGroupMembers(groupIdx: string, uid: number[])
   revalidateTag(`group/${groupIdx}`, 'max');
 }
 
-export async function rejectOrRemoveGroupMembers(groupIdx: string, uid: number[]): Promise<void> {
+export async function rejectPendingGroupMembers(groupIdx: string, uid: number[]): Promise<void> {
   const cookie = (await headers()).get('cookie') || '';
   const resp = await fetch(apiUrl(`/api/group/${groupIdx}/reject`), {
     method: 'post',
@@ -260,11 +288,54 @@ export async function rejectOrRemoveGroupMembers(groupIdx: string, uid: number[]
       cookie,
     },
   });
-  if (resp.status === 401) {
+  if (resp.status === 401 || resp.status === 403) {
+    throw new ForbiddenError('그룹 관리자가 아닙니다.');
+  }
+  if (!resp.ok) {
+    throw new Error('그룹 가입 신청 거절에 실패했습니다.');
+  }
+
+  revalidateTag(`group/${groupIdx}`, 'max');
+}
+
+export async function removeGroupMembers(groupIdx: string, uid: number[]): Promise<void> {
+  const cookie = (await headers()).get('cookie') || '';
+  const resp = await fetch(apiUrl(`/api/group/${groupIdx}/remove`), {
+    method: 'post',
+    body: JSON.stringify(uid),
+    headers: {
+      'content-type': 'application/json',
+      cookie,
+    },
+  });
+  if (resp.status === 401 || resp.status === 403) {
     throw new ForbiddenError('그룹 관리자가 아닙니다.');
   }
   if (!resp.ok) {
     throw new Error('그룹 멤버 제외에 실패했습니다.');
+  }
+
+  revalidateTag(`group/${groupIdx}`, 'max');
+}
+
+export async function addGroupMember(groupIdx: string, username: string): Promise<void> {
+  const cookie = (await headers()).get('cookie') || '';
+  const resp = await fetch(apiUrl(`/api/group/${groupIdx}/add`), {
+    method: 'post',
+    body: JSON.stringify([username]),
+    headers: {
+      'content-type': 'application/json',
+      cookie,
+    },
+  });
+  if (resp.status === 401 || resp.status === 403) {
+    throw new ForbiddenError('그룹 관리자가 아닙니다.');
+  }
+  if (resp.status === 400) {
+    throw new BadRequestError('잘못된 요청입니다.');
+  }
+  if (!resp.ok) {
+    throw new Error('그룹 멤버 추가에 실패했습니다.');
   }
 
   revalidateTag(`group/${groupIdx}`, 'max');

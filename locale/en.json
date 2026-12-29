@@ -152,7 +152,12 @@
     "buttonLeave": "Leave",
     "buttonManage": "Manage",
     "statePending": "Pending approval",
-    "stateJoined": "Joined"
+    "stateJoined": "Joined",
+    "serviceUnderRepair": "Under repair",
+    "addMemberPlaceholder": "Username to add",
+    "buttonAddMember": "Add member",
+    "addMemberSuccess": "Added {} to the group.",
+    "addMemberFailed": "Could not add the user: the username does not exist or is already a member."
   },
   "oidc": {
     "consent": "{} is requesting access to the following information.",

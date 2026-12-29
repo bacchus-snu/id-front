@@ -152,7 +152,12 @@
     "buttonLeave": "탈퇴",
     "buttonManage": "관리",
     "statePending": "승인 대기 중",
-    "stateJoined": "가입됨"
+    "stateJoined": "가입됨",
+    "serviceUnderRepair": "수리 중",
+    "addMemberPlaceholder": "추가할 유저명",
+    "buttonAddMember": "멤버 추가",
+    "addMemberSuccess": "{}님을 그룹에 추가했습니다.",
+    "addMemberFailed": "추가하지 못했습니다. 없는 유저명이거나 이미 그룹 멤버입니다."
   },
   "oidc": {
     "consent": "{} 앱이 아래 정보에 접근하려고 합니다.",

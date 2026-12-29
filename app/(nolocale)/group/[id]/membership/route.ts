@@ -3,21 +3,29 @@ import * as z from 'zod';
 
 import {
   acceptPendingGroupMembers,
+  addGroupMember,
   applyToGroup,
   BadRequestError,
   ForbiddenError,
   leaveGroup,
-  rejectOrRemoveGroupMembers,
+  rejectPendingGroupMembers,
+  removeGroupMembers,
 } from '@/api';
 import { getDictionary, getLocaleFromCookie } from '@/locale';
 
-const bodySchema = z.intersection(
-  z.object({ action: z.union([z.literal('add'), z.literal('remove')]) }),
-  z.union([
-    z.object({ self: z.literal(true) }),
-    z.object({ self: z.optional(z.literal(false)), uid: z.array(z.number()) }),
-  ]),
-);
+const bodySchema = z.union([
+  z.object({ action: z.enum(['add', 'remove']), self: z.literal(true) }),
+  z.object({
+    action: z.enum(['accept', 'reject', 'remove']),
+    self: z.optional(z.literal(false)),
+    uid: z.array(z.number()),
+  }),
+  z.object({
+    action: z.literal('add'),
+    self: z.optional(z.literal(false)),
+    username: z.string(),
+  }),
+]);
 type Params = { id: string };
 
 export async function POST(
@@ -42,20 +50,20 @@ export async function POST(
   }
 
   try {
-    if (body.action === 'add') {
-      if (body.self) {
+    if (body.self) {
+      if (body.action === 'add') {
         await applyToGroup(params.id);
       } else {
-        const uid = body.uid;
-        await acceptPendingGroupMembers(params.id, uid);
-      }
-    } else {
-      if (body.self) {
         await leaveGroup(params.id);
-      } else {
-        const uid = body.uid;
-        await rejectOrRemoveGroupMembers(params.id, uid);
       }
+    } else if (body.action === 'add') {
+      await addGroupMember(params.id, body.username);
+    } else if (body.action === 'accept') {
+      await acceptPendingGroupMembers(params.id, body.uid);
+    } else if (body.action === 'reject') {
+      await rejectPendingGroupMembers(params.id, body.uid);
+    } else {
+      await removeGroupMembers(params.id, body.uid);
     }
   } catch (e) {
     const locale = await getLocaleFromCookie();
@@ -63,7 +71,7 @@ export async function POST(
 
     if (e instanceof BadRequestError) {
       return NextResponse.json(
-        { message: e.toString() },
+        { message: 'username' in body ? dict.groups.addMemberFailed : e.toString() },
         { status: 400 },
       );
     }

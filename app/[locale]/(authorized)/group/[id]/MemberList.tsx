@@ -5,6 +5,7 @@ import { useDeferredValue, useMemo, useReducer, useState } from 'react';
 
 import { GroupMember } from '@/api';
 import Button from '@/components/Button';
+import useLocaleDict from '@/components/LocaleDict';
 import { useToast } from '@/components/NotificationContext';
 
 import MemberItem from './MemberItem';
@@ -21,6 +22,7 @@ export default function MemberList(props: Props) {
   const { id } = useParams();
   const router = useRouter();
   const showToast = useToast();
+  const { dict } = useLocaleDict();
 
   const [query, setQuery] = useState('');
   const deferredQuery = useDeferredValue(query);
@@ -38,6 +40,8 @@ export default function MemberList(props: Props) {
     {},
   );
   const [removeInProgress, setRemoveInProgress] = useState(false);
+  const [newUsername, setNewUsername] = useState('');
+  const [addInProgress, setAddInProgress] = useState(false);
 
   const selectedCount = useMemo(
     () => Object.values(checkedItems).filter(Boolean).length,
@@ -64,7 +68,7 @@ export default function MemberList(props: Props) {
     setQuery(e.target.value);
   }
 
-  async function handleMembership(action: 'add' | 'remove') {
+  async function handleMembership(action: 'accept' | 'reject' | 'remove') {
     if (selectedCount <= 0) {
       return;
     }
@@ -106,12 +110,12 @@ export default function MemberList(props: Props) {
       setRemoveInProgress(false);
     }
 
-    if (action === 'add') {
+    if (action === 'accept') {
       showToast({
         type: 'info',
         message: `${selectedCount}명의 신청을 승인했습니다.`,
       });
-    } else if (kind === 'members') {
+    } else if (action === 'remove') {
       showToast({
         type: 'info',
         message: `${selectedCount}명을 그룹에서 제외했습니다.`,
@@ -124,6 +128,48 @@ export default function MemberList(props: Props) {
     }
 
     dispatch({ type: 'reset' });
+    router.refresh();
+  }
+
+  async function handleAdd(e: React.FormEvent) {
+    e.preventDefault();
+
+    const username = newUsername.trim();
+    try {
+      setAddInProgress(true);
+      const resp = await fetch(`/group/${id}/membership`, {
+        method: 'post',
+        body: JSON.stringify({ action: 'add', username }),
+        credentials: 'same-origin',
+        headers: {
+          'content-type': 'application/json',
+        },
+      });
+
+      if (!resp.ok) {
+        const body = await resp.json();
+        showToast({
+          type: 'error',
+          message: body?.message ?? dict.error.unknown,
+        });
+        return;
+      }
+    } catch (e) {
+      console.error(e);
+      showToast({
+        type: 'error',
+        message: dict.error.unknown,
+      });
+      return;
+    } finally {
+      setAddInProgress(false);
+    }
+
+    showToast({
+      type: 'info',
+      message: dict.groups.addMemberSuccess.replace('{}', () => username),
+    });
+    setNewUsername('');
     router.refresh();
   }
 
@@ -147,7 +193,7 @@ export default function MemberList(props: Props) {
           className="flex-initial w-24"
           type="button"
           disabled={selectedCount <= 0 || removeInProgress}
-          onClick={() => handleMembership('remove')}
+          onClick={() => handleMembership('reject')}
         >
           거절
         </Button>
@@ -156,7 +202,7 @@ export default function MemberList(props: Props) {
           color="primary"
           type="button"
           disabled={selectedCount <= 0 || removeInProgress}
-          onClick={() => handleMembership('add')}
+          onClick={() => handleMembership('accept')}
         >
           승인
         </Button>
@@ -166,6 +212,29 @@ export default function MemberList(props: Props) {
 
   return (
     <section className="flex flex-col items-stretch gap-2">
+      {kind === 'members' && (
+        <form className="flex flex-row items-stretch gap-2 mb-2" onSubmit={handleAdd}>
+          <input
+            className="flex-1 min-w-0 bg-transparent border rounded p-1"
+            aria-label={dict.groups.addMemberPlaceholder}
+            placeholder={dict.groups.addMemberPlaceholder}
+            required
+            pattern=".*\S.*"
+            autoCapitalize="none"
+            value={newUsername}
+            onChange={e =>
+              setNewUsername(e.target.value)}
+          />
+          <Button
+            className="flex-initial w-32"
+            color="primary"
+            type="submit"
+            disabled={addInProgress}
+          >
+            {dict.groups.buttonAddMember}
+          </Button>
+        </form>
+      )}
       <div className="flex flex-row items-center justify-end gap-2 mb-2">
         <span className="flex-none">{selectedCount}명 선택됨</span>
         {controlButtons}
