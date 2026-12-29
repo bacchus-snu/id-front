@@ -7,6 +7,7 @@ import NotificationProvider from '@/components/NotificationContext';
 import { getDictionary, Locale } from '@/locale';
 
 import CheckSession from '../CheckSession';
+import Footer from '../Footer';
 import Nav from '../Nav';
 
 const pretendard = localFont({
@@ -57,6 +58,7 @@ export default async function RootLayout(
             <main className="w-full max-w-3xl self-center flex-1 flex flex-col items-stretch px-8 py-16">
               {children}
             </main>
+            <Footer operatedBy={dict.footer.operatedBy} contact={dict.footer.contact} />
           </LocaleDictProvider>
         </NotificationProvider>
       </body>

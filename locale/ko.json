@@ -187,6 +187,10 @@
     "changePassword": "비밀번호 변경",
     "privacyPolicy": "개인정보처리방침"
   },
+  "footer": {
+    "operatedBy": "Bacchus가 운영합니다.",
+    "contact": "문의"
+  },
   "privacyPolicy": {
     "heading": "개인정보 수집, 이용 및 처리 동의",
     "introduction": "서울대학교 컴퓨터공학부는 「개인정보 보호법」 제15조제1항제1호에 의거하여 학부 홈페이지 가입 및 이용을 위해 아래와 같이 개인정보를 수집, 이용 및 처리하고자 합니다. 내용을 자세히 읽으신 후 동의 여부를 결정하여 주십시오.",
